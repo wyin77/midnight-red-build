@@ -1,18 +1,17 @@
 # midnight-red-build
-import os
+from pathlib import Path
 
-LINE = "My commit message said 'trust me,' so the build turned red just to fact-check me at midnight."
-ENTRY_CHARS = len(LINE)
+TEXT = "My commit message said 'trust me,' so the build turned red just to fact-check me at midnight."
+SIZE = len(TEXT)
 
 
-def write_entry():
-    os.makedirs("/output", exist_ok=True)
-    # /output is a mount point: do not chmod it, only files inside it
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    os.chmod("/output/entry.txt", 0o644)
-    return ENTRY_CHARS
+def save_line():
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # the output folder is a mount point, leave it alone
+    out.write_text(TEXT, encoding="utf-8")
+    out.chmod(0o644)
+    return SIZE
 
-# Submitted for Midnight Red Build.
-# Run the entry writer
-write_entry()
+# Midnight Red Build entry.
+save_line()
