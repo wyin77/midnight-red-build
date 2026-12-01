@@ -1,17 +1,17 @@
 # midnight-red-build
 from pathlib import Path
 
-TEXT = "My commit message said 'trust me,' so the build turned red just to fact-check me at midnight."
-SIZE = len(TEXT)
+midnight_excuse = "My commit message said 'trust me,' so the build turned red just to fact-check me at midnight."
+excuse_length = len(midnight_excuse)
 
 
-def save_line():
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    # the output folder is a mount point, leave it alone
-    out.write_text(TEXT, encoding="utf-8")
-    out.chmod(0o644)
-    return SIZE
+def deliver_excuse():
+    entry_path = Path("/output/entry.txt")
+    entry_path.parent.mkdir(parents=True, exist_ok=True)
+    # leave the mounted output folder untouched; only the file inside gets written
+    entry_path.write_text(midnight_excuse, encoding="utf-8")
+    entry_path.chmod(0o644)
+    return excuse_length
 
-# Midnight Red Build entry.
-save_line()
+# Midnight Red Build entry, ready to go.
+deliver_excuse()
